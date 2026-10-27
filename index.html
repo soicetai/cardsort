@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Symptoms vs Problems — Card Sorting Challenge</title>
+  <title>Problems vs Answers — Card Sorting Challenge</title>
   <style>
     :root{
       --bg:#f4f7fb;
@@ -15,8 +15,8 @@
       --accent-soft:#dbeafe;
       --problem:#7c3aed;
       --problem-soft:#ede9fe;
-      --symptom:#ea580c;
-      --symptom-soft:#ffedd5;
+      --answer:#ea580c;
+      --answer-soft:#ffedd5;
       --good:#15803d;
       --good-soft:#dcfce7;
       --bad:#b91c1c;
@@ -92,11 +92,11 @@
     }
     .zone.drag-over{transform:scale(1.008);border-color:var(--accent);background:#eff6ff}
     .zone.problem{background:linear-gradient(180deg,var(--problem-soft),#fff 120px)}
-    .zone.symptom{background:linear-gradient(180deg,var(--symptom-soft),#fff 120px)}
+    .zone.answer{background:linear-gradient(180deg,var(--answer-soft),#fff 120px)}
     .zone-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 4px 13px}
     .zone-title{font-weight:900;font-size:1.08rem}
     .problem .zone-title{color:var(--problem)}
-    .symptom .zone-title{color:var(--symptom)}
+    .answer .zone-title{color:var(--answer)}
     .zone-count{padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.75);font-weight:800;font-size:.82rem}
     .zone-cards{display:grid;gap:9px;min-height:480px}
     .zone .card{cursor:grab;font-size:.94rem}
@@ -130,8 +130,8 @@
   <main class="app">
     <section class="hero">
       <div>
-        <h1>Symptoms vs Problems</h1>
-        <p>Sort all 16 workplace statements into <strong>Problems (Underlying Causes)</strong> or <strong>Symptoms (Observable Effects)</strong>. Drag a card into a category, or select a card and then click a category.</p>
+        <h1>Problems vs Answers</h1>
+        <p>Sort all 10 statements into <strong>Problems</strong> or <strong>Answers</strong>. Drag a card into a category, or select a card and then click a category.</p>
       </div>
       <div class="badge">Card Sorting Challenge</div>
     </section>
@@ -139,7 +139,7 @@
     <section class="toolbar" aria-label="Game information">
       <div class="metric"><small>Round</small><strong id="roundValue">1</strong></div>
       <div class="metric"><small>Timer</small><strong id="timerValue">00:00</strong></div>
-      <div class="metric"><small>Cards Sorted</small><strong><span id="sortedValue">0</span>/16</strong></div>
+      <div class="metric"><small>Cards Sorted</small><strong><span id="sortedValue">0</span>/10</strong></div>
       <div class="controls">
         <button class="btn btn-secondary" id="randomiseBtn">Randomise</button>
         <button class="btn btn-danger" id="resetBtn">Reset</button>
@@ -156,7 +156,7 @@
       <article class="panel">
         <div class="panel-header">
           <div><h2>Unsorted Cards</h2><p>Drag or click to move each statement.</p></div>
-          <strong id="poolCount">16</strong>
+          <strong id="poolCount">10</strong>
         </div>
         <div class="cards-pool" id="cardPool" data-zone="pool"></div>
       </article>
@@ -171,9 +171,9 @@
             <div class="zone-head"><span class="zone-title">🧩 Problems</span><span class="zone-count" id="problemCount">0 cards</span></div>
             <div class="zone-cards" id="problemZone"></div>
           </section>
-          <section class="zone symptom" data-zone="symptom" tabindex="0" aria-label="Symptoms category">
-            <div class="zone-head"><span class="zone-title">🔎 Symptoms</span><span class="zone-count" id="symptomCount">0 cards</span></div>
-            <div class="zone-cards" id="symptomZone"></div>
+          <section class="zone answer" data-zone="answer" tabindex="0" aria-label="Answers category">
+            <div class="zone-head"><span class="zone-title">💡 Answers</span><span class="zone-count" id="answerCount">0 cards</span></div>
+            <div class="zone-cards" id="answerZone"></div>
           </section>
         </div>
       </article>
@@ -208,28 +208,21 @@
 <script>
 (() => {
   const statements = [
-    { id: 1, text: 'There is no clear process for prioritising competing requests.', answer: 'problem' },
-    { id: 2, text: 'Customer complaints are increasing.', answer: 'symptom' },
-    { id: 3, text: 'Roles and responsibilities are unclear.', answer: 'problem' },
-    { id: 4, text: 'Employee turnover is high.', answer: 'symptom' },
-    { id: 5, text: 'Teams spend time fixing recurring issues repeatedly.', answer: 'symptom' },
-    { id: 6, text: 'Knowledge is concentrated in a few key individuals.', answer: 'problem' },
-    { id: 7, text: 'There is no common framework for decision-making across the organisation.', answer: 'problem' },
-    { id: 8, text: 'Employees frequently work late.', answer: 'symptom' },
-    { id: 9, text: 'Managers have limited visibility of team workload and capacity.', answer: 'problem' },
-    { id: 10, text: 'Different departments operate with conflicting priorities.', answer: 'problem' },
-    { id: 11, text: 'Staff report feeling overwhelmed and stressed.', answer: 'symptom' },
-    { id: 12, text: 'Projects are delivered behind schedule.', answer: 'symptom' },
-    { id: 13, text: 'Collaboration across departments is difficult.', answer: 'problem' },
-    { id: 14, text: 'Service quality is inconsistent.', answer: 'symptom' },
-    { id: 15, text: 'Operational errors are on the rise.', answer: 'symptom' },
-    { id: 16, text: 'Staff are reluctant to share information with other teams.', answer: 'problem' }
+    { id: 1, text: "Teachers need a better way to track student attendance.", answer: "answer" },
+    { id: 2, text: "Citizens wait 45 minutes at service centres for a transaction that should take 5 minutes.", answer: "problem" },
+    { id: 3, text: "The system does not provide a centralised view of the lifecycle management of resigned staff.", answer: "answer" },
+    { id: 4, text: "Concerning trends such as gradual mood deterioration or declining engagement often go unnoticed for weeks.", answer: "problem" },
+    { id: 5, text: "Without cross-agency data sharing, supplier personnel who passed clearance at one agency must resubmit credentials from scratch for the next project.", answer: "answer" },
+    { id: 6, text: "Grant officers reconcile multiple versions of applicant information before eligibility decisions can be finalised.", answer: "problem" },
+    { id: 7, text: "Application handovers between departments retain a common record of decisions, case ownership and outstanding actions.", answer: "answer" },
+    { id: 8, text: "Residents applying for support through different schemes encounter repeated requests for documents already submitted to another agency.", answer: "problem" },
+    { id: 9, text: "Service centres align appointment capacity with observed demand patterns and send targeted confirmations to visitors.", answer: "answer" },
+    { id: 10, text: "Recurring service complaints are difficult to distinguish from isolated cases when feedback is held within individual agency channels.", answer: "problem" }
   ];
-
   const els = {
-    pool: document.getElementById('cardPool'), problem: document.getElementById('problemZone'), symptom: document.getElementById('symptomZone'),
+    pool: document.getElementById('cardPool'), problem: document.getElementById('problemZone'), answer: document.getElementById('answerZone'),
     round: document.getElementById('roundValue'), timer: document.getElementById('timerValue'), sorted: document.getElementById('sortedValue'),
-    poolCount: document.getElementById('poolCount'), problemCount: document.getElementById('problemCount'), symptomCount: document.getElementById('symptomCount'),
+    poolCount: document.getElementById('poolCount'), problemCount: document.getElementById('problemCount'), answerCount: document.getElementById('answerCount'),
     progress: document.getElementById('progressBar'), status: document.getElementById('statusMessage'), check: document.getElementById('checkBtn'),
     randomise: document.getElementById('randomiseBtn'), reset: document.getElementById('resetBtn'), clearHistory: document.getElementById('clearHistoryBtn'),
     history: document.getElementById('historyBody'), modal: document.getElementById('resultModal'), modalIcon: document.getElementById('modalIcon'),
@@ -237,7 +230,7 @@
   };
 
   let round = 1, seconds = 0, timerId = null, selectedCard = null, roundChecked = false;
-  let history = JSON.parse(localStorage.getItem('symptomsProblemsHistory') || '[]');
+  let history = JSON.parse(localStorage.getItem('problemsAnswersHistory_v1') || '[]');
 
   const shuffle = arr => {
     const copy = [...arr];
@@ -269,13 +262,13 @@
     document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
     if (selectedCard === card) { selectedCard = null; return; }
     selectedCard = card; card.classList.add('selected');
-    els.status.textContent = 'Card selected. Click Problems or Symptoms to place it.';
+    els.status.textContent = 'Card selected. Click Problems or Answers to place it.';
   }
 
   function moveCard(card, zone){
     if (!card || roundChecked) return;
     card.classList.remove('selected','correct','incorrect');
-    (zone === 'problem' ? els.problem : zone === 'symptom' ? els.symptom : els.pool).appendChild(card);
+    (zone === 'problem' ? els.problem : zone === 'answer' ? els.answer : els.pool).appendChild(card);
     selectedCard = null;
     updateCounts();
   }
@@ -288,13 +281,13 @@
   }
 
   setDropZone(document.querySelector('.zone.problem'), 'problem');
-  setDropZone(document.querySelector('.zone.symptom'), 'symptom');
+  setDropZone(document.querySelector('.zone.answer'), 'answer');
   setDropZone(els.pool, 'pool');
 
   function updateCounts(){
-    const p = els.problem.children.length, s = els.symptom.children.length, sorted = p+s;
+    const p = els.problem.children.length, s = els.answer.children.length, sorted = p+s;
     els.sorted.textContent = sorted; els.poolCount.textContent = statements.length-sorted;
-    els.problemCount.textContent = `${p} card${p===1?'':'s'}`; els.symptomCount.textContent = `${s} card${s===1?'':'s'}`;
+    els.problemCount.textContent = `${p} card${p===1?'':'s'}`; els.answerCount.textContent = `${s} card${s===1?'':'s'}`;
     els.progress.style.width = `${sorted/statements.length*100}%`;
     els.check.disabled = sorted !== statements.length || roundChecked;
     if (!roundChecked) els.status.textContent = sorted === statements.length ? 'All cards placed. Check your answers when ready.' : `${statements.length-sorted} card${statements.length-sorted===1?'':'s'} remaining.`;
@@ -304,7 +297,7 @@
     if (increment) round++;
     roundChecked = false; selectedCard = null; seconds = 0;
     els.round.textContent = round; els.timer.textContent = '00:00';
-    [els.pool,els.problem,els.symptom].forEach(el => el.innerHTML='');
+    [els.pool,els.problem,els.answer].forEach(el => el.innerHTML='');
     shuffle(statements).forEach(item => els.pool.appendChild(makeCard(item)));
     els.status.textContent = 'Start by sorting the cards into the two categories.';
     updateCounts(); startTimer();
@@ -314,8 +307,8 @@
     if (roundChecked) return;
     stopTimer(); roundChecked = true;
     let score = 0;
-    ['problem','symptom'].forEach(zone => {
-      const container = zone === 'problem' ? els.problem : els.symptom;
+    ['problem','answer'].forEach(zone => {
+      const container = zone === 'problem' ? els.problem : els.answer;
       [...container.children].forEach(card => {
         const item = statements.find(s => s.id === Number(card.dataset.id));
         const correct = item.answer === zone;
@@ -326,20 +319,20 @@
     const accuracy = Math.round(score/statements.length*100);
     const perfect = score === statements.length;
     history.push({round,score,accuracy,seconds,perfect,date:new Date().toISOString()});
-    localStorage.setItem('symptomsProblemsHistory', JSON.stringify(history));
+    localStorage.setItem('problemsAnswersHistory_v1', JSON.stringify(history));
     renderHistory();
     els.status.textContent = perfect ? 'Perfect score! Every card is correct.' : `${score} correct. Review the red cards, then try another round.`;
     els.check.disabled = true;
     els.modalIcon.textContent = perfect ? '🏆' : '🎯';
     els.modalTitle.textContent = perfect ? 'Excellent — All Correct!' : 'Round Complete';
-    els.modalText.innerHTML = `You scored <strong>${score}/16 (${accuracy}%)</strong> in <strong>${formatTime(seconds)}</strong>. ${perfect ? 'You successfully distinguished every underlying problem from its observable symptom.' : 'Correct cards are shown in green; cards needing correction are shown in red.'}`;
+    els.modalText.innerHTML = `You scored <strong>${score}/${statements.length} (${accuracy}%)</strong> in <strong>${formatTime(seconds)}</strong>. ${perfect ? 'You successfully distinguished all Problems from Answers (Solutions).' : 'Correct cards are shown in green; cards needing correction are shown in red.'}`;
     els.nextRound.textContent = perfect ? 'Play Again' : 'Try Another Round';
     els.modal.classList.add('show');
   }
 
   function renderHistory(){
     if (!history.length){ els.history.innerHTML = '<tr><td colspan="5" class="empty">No completed rounds yet.</td></tr>'; return; }
-    els.history.innerHTML = history.map(h => `<tr><td>${h.round}</td><td class="${h.perfect?'perfect':''}">${h.score}/16</td><td>${h.accuracy}%</td><td>${formatTime(h.seconds)}</td><td>${h.perfect?'🏆 All correct':'Keep practising'}</td></tr>`).join('');
+    els.history.innerHTML = history.map(h => `<tr><td>${h.round}</td><td class="${h.perfect?'perfect':''}">${h.score}/${statements.length}</td><td>${h.accuracy}%</td><td>${formatTime(h.seconds)}</td><td>${h.perfect?'🏆 All correct':'Keep practising'}</td></tr>`).join('');
   }
 
   els.check.addEventListener('click', checkAnswers);
@@ -350,7 +343,7 @@
     els.status.textContent = 'The remaining unsorted cards have been randomised.';
   });
   els.reset.addEventListener('click', () => renderRound(false));
-  els.clearHistory.addEventListener('click', () => { history=[]; localStorage.removeItem('symptomsProblemsHistory'); round=1; els.round.textContent=round; renderHistory(); });
+  els.clearHistory.addEventListener('click', () => { history=[]; localStorage.removeItem('problemsAnswersHistory_v1'); round=1; els.round.textContent=round; renderHistory(); });
   els.nextRound.addEventListener('click', () => { els.modal.classList.remove('show'); renderRound(true); });
   els.review.addEventListener('click', () => els.modal.classList.remove('show'));
   els.modal.addEventListener('click', e => { if(e.target===els.modal) els.modal.classList.remove('show'); });
