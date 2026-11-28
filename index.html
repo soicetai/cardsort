@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Problems vs Answers — Card Sorting Challenge</title>
+  <title>Problems vs Solutions — Card Sorting Challenge</title>
   <style>
     :root{
       --bg:#f4f7fb;
@@ -130,8 +130,8 @@
   <main class="app">
     <section class="hero">
       <div>
-        <h1>Problems vs Answers</h1>
-        <p>Sort all 10 statements into <strong>Problems</strong> or <strong>Answers</strong>. Drag a card into a category, or select a card and then click a category.</p>
+        <h1>Problems vs Solutions</h1>
+        <p>Sort all 10 statements into <strong>Problems</strong> or <strong>Solutions</strong>. Drag a card into a category, or select a card and then click a category.</p>
       </div>
       <div class="badge">Card Sorting Challenge</div>
     </section>
@@ -149,7 +149,7 @@
     <section class="status">
       <div class="status-message" id="statusMessage">Start by sorting the cards into the two categories.</div>
       <div class="progress" aria-label="Sorting progress"><span id="progressBar"></span></div>
-      <button class="btn btn-primary" id="checkBtn" disabled>Check Answers</button>
+      <button class="btn btn-primary" id="checkBtn" disabled>Check Solutions</button>
     </section>
 
     <section class="game-grid">
@@ -163,7 +163,7 @@
 
       <article class="panel">
         <div class="panel-header">
-          <div><h2>Sorting Area</h2><p>Place every card before checking your answers.</p></div>
+          <div><h2>Sorting Area</h2><p>Place every card before checking your classifications.</p></div>
           <span class="click-hint">Tap a card, then tap a category.</span>
         </div>
         <div class="zones">
@@ -171,8 +171,8 @@
             <div class="zone-head"><span class="zone-title">🧩 Problems</span><span class="zone-count" id="problemCount">0 cards</span></div>
             <div class="zone-cards" id="problemZone"></div>
           </section>
-          <section class="zone answer" data-zone="answer" tabindex="0" aria-label="Answers category">
-            <div class="zone-head"><span class="zone-title">💡 Answers</span><span class="zone-count" id="answerCount">0 cards</span></div>
+          <section class="zone answer" data-zone="answer" tabindex="0" aria-label="Solutions category">
+            <div class="zone-head"><span class="zone-title">💡 Solutions</span><span class="zone-count" id="answerCount">0 cards</span></div>
             <div class="zone-cards" id="answerZone"></div>
           </section>
         </div>
@@ -210,9 +210,9 @@
   const statements = [
     { id: 1, text: "Teachers need a better way to track student attendance.", answer: "answer" },
     { id: 2, text: "Citizens wait 45 minutes at service centres for a transaction that should take 5 minutes.", answer: "problem" },
-    { id: 3, text: "The system does not provide a centralised view of the lifecycle management of resigned staff.", answer: "answer" },
+    { id: 3, text: "A centralised staff offboarding system enables HR and relevant departments to track resignation clearances, asset returns and access revocations in one place.", answer: "answer" },
     { id: 4, text: "Concerning trends such as gradual mood deterioration or declining engagement often go unnoticed for weeks.", answer: "problem" },
-    { id: 5, text: "Without cross-agency data sharing, supplier personnel who passed clearance at one agency must resubmit credentials from scratch for the next project.", answer: "answer" },
+    { id: 5, text: "Cross-agency data sharing enables authorised agencies to retrieve previously verified clearance records of supplier personnel, reducing the need for repeated credential submissions.", answer: "answer" },
     { id: 6, text: "Grant officers reconcile multiple versions of applicant information before eligibility decisions can be finalised.", answer: "problem" },
     { id: 7, text: "Application handovers between departments retain a common record of decisions, case ownership and outstanding actions.", answer: "answer" },
     { id: 8, text: "Residents applying for support through different schemes encounter repeated requests for documents already submitted to another agency.", answer: "problem" },
@@ -262,7 +262,7 @@
     document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
     if (selectedCard === card) { selectedCard = null; return; }
     selectedCard = card; card.classList.add('selected');
-    els.status.textContent = 'Card selected. Click Problems or Answers to place it.';
+    els.status.textContent = 'Card selected. Click Problems or Solutions to place it.';
   }
 
   function moveCard(card, zone){
@@ -290,7 +290,7 @@
     els.problemCount.textContent = `${p} card${p===1?'':'s'}`; els.answerCount.textContent = `${s} card${s===1?'':'s'}`;
     els.progress.style.width = `${sorted/statements.length*100}%`;
     els.check.disabled = sorted !== statements.length || roundChecked;
-    if (!roundChecked) els.status.textContent = sorted === statements.length ? 'All cards placed. Check your answers when ready.' : `${statements.length-sorted} card${statements.length-sorted===1?'':'s'} remaining.`;
+    if (!roundChecked) els.status.textContent = sorted === statements.length ? 'All cards placed. Check your classifications when ready.' : `${statements.length-sorted} card${statements.length-sorted===1?'':'s'} remaining.`;
   }
 
   function renderRound(increment=false){
@@ -325,7 +325,7 @@
     els.check.disabled = true;
     els.modalIcon.textContent = perfect ? '🏆' : '🎯';
     els.modalTitle.textContent = perfect ? 'Excellent — All Correct!' : 'Round Complete';
-    els.modalText.innerHTML = `You scored <strong>${score}/${statements.length} (${accuracy}%)</strong> in <strong>${formatTime(seconds)}</strong>. ${perfect ? 'You successfully distinguished all Problems from Answers (Solutions).' : 'Correct cards are shown in green; cards needing correction are shown in red.'}`;
+    els.modalText.innerHTML = `You scored <strong>${score}/${statements.length} (${accuracy}%)</strong> in <strong>${formatTime(seconds)}</strong>. ${perfect ? 'You successfully distinguished all Problems from Solutions.' : 'Correct cards are shown in green; cards needing correction are shown in red.'}`;
     els.nextRound.textContent = perfect ? 'Play Again' : 'Try Another Round';
     els.modal.classList.add('show');
   }
